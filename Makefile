@@ -11,12 +11,15 @@ build:
 	sed -i '1r mut.txt' mutations.sv
 	sed -i '$$a\endpackage' mutations.sv
 	while read -r name value; do \
-		sed -i -E "s/^([[:space:]]*parameter[[:space:]]+$$name[[:space:]]*=[[:space:]]*)[^;]+/\1$$value/" mutation_defult.sv; \
-	done < <(sed -nE 's/^[[:space:]]*parameter[[:space:]]+(m[0-9]+)[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*;.*/\1 \2/p' mutations.sv)
+		sed -i -E "s/^([[:space:]]*parameter[[:space:]]+(bit[[:space:]]+)?$$name[[:space:]]*=[[:space:]]*)[^;]+/\1$$value/" mutation_defult.sv; \
+	done < <(sed -nE 's/^[[:space:]]*parameter[[:space:]]+(bit[[:space:]]+)?(m[0-9]+)[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*;.*/\2 \3/p' mutations.sv)
 	@echo "Running SVase..."
-	@{ cat mutation_defult.sv; printf '\n'; cat uart_tx.sv; } > /root/svase/uart_tx_input.sv
-	@cd /root/svase && ./build/svase uart_tx /mnt/d/NVDLA/UART/UART/uart_tx_elaborated.sv /root/svase/uart_tx_input.sv
+	@{ cat mutation_defult.sv; printf '\n'; cat uart_tx.sv; } > uart_tx_input.sv
+	$(HOME)/svase/build/svase uart_tx uart_tx_elaborated.sv uart_tx_input.sv
+	sed -i -E 's/^module uart_tx__[0-9]+/module uart_tx/' uart_tx_elaborated.sv
 	@echo "SVase elaboration completed."
 
 clean:
 	cat mutdef.txt > mutation_defult.sv
+
+include mutation_info_flow/Makefile.mut
