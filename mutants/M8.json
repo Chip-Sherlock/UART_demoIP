@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M8",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 5669,
+    "operator": "expression_change",
+    "mutation_type": "EXTEND_START_DURATION",
+    "original_code": "if (clk_div_reg < clock_divide-1)",
+    "mutated_code": "if (clk_div_reg < 2*(clock_divide-1))",
+    "description": "Extend START duration to two bit periods"
+  }
+}

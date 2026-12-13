@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M0",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 214,
+    "operator": "constant_change",
+    "mutation_type": "INIT_INDEX_REVERSE",
+    "original_code": "index_bit_reg <= 0;",
+    "mutated_code": "index_bit_reg <= 3'd7;",
+    "description": "Initialize index_bit_reg to 7 on reset (IDLE clears it before use)"
+  }
+}

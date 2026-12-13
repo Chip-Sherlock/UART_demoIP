@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M4",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 86427,
+    "operator": "statement_deletion",
+    "mutation_type": "OMIT_DATA_CAPTURE",
+    "original_code": "tx_data_next = tx_data_in;",
+    "mutated_code": "<removed>",
+    "description": "Ignore data capture when start is asserted in IDLE"
+  }
+}

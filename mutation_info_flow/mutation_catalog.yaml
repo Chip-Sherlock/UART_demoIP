@@ -1,0 +1,196 @@
+# MUTATION CATALOG - the single source of truth for mutant info.
+# Same structure for every mutant.
+# operator in: condition_change, statement_deletion, expression_change, constant_change,
+#              assignment_change, reset_change, timing_change
+# mutation_type: UPPER_SNAKE_CASE (e.g. REMOVE_CONDITION). line: line in source_file.
+# Deleted code is written as "<removed>".
+M0:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 214
+    operator: constant_change
+    mutation_type: INIT_INDEX_REVERSE
+    original_code: index_bit_reg <= 0;
+    mutated_code: index_bit_reg <= 3'd7;
+    description: Initialize index_bit_reg to 7 on reset (IDLE clears it before use)
+M1:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 131
+    operator: statement_deletion
+    mutation_type: REMOVE_RESET_ASSIGNMENT
+    original_code: clk_div_reg <= 0;
+    mutated_code: <removed>
+    description: Omit clk_div_reg reset
+M2:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 92
+    operator: statement_deletion
+    mutation_type: REMOVE_RESET_ASSIGNMENT
+    original_code: tx_out_reg <= 0;
+    mutated_code: <removed>
+    description: Omit tx_out_reg reset
+M3:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 74
+    operator: statement_deletion
+    mutation_type: REMOVE_RESET_ASSIGNMENT
+    original_code: index_bit_reg <= 0;
+    mutated_code: <removed>
+    description: Omit index_bit_reg reset
+M4:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 86427
+    operator: statement_deletion
+    mutation_type: OMIT_DATA_CAPTURE
+    original_code: tx_data_next = tx_data_in;
+    mutated_code: <removed>
+    description: Ignore data capture when start is asserted in IDLE
+M5:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 43159
+    operator: constant_change
+    mutation_type: DRIVE_TX_LOW_IN_IDLE
+    original_code: tx_out_next = 1'b1;
+    mutated_code: tx_out_next = 1'b0;
+    description: Drive TX low in IDLE / double clock divide count
+M6:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 21659
+    operator: expression_change
+    mutation_type: TRUNCATE_DATA_BITS
+    original_code: tx_data_next = tx_data_in;
+    mutated_code: tx_data_next = tx_data_in[7:1];
+    description: Drop bit 0 during data capture (tx_data_in[7:1])
+M7:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 10980
+    operator: constant_change
+    mutation_type: INVERT_START_POLARITY
+    original_code: tx_out_next = 1'b0;
+    mutated_code: tx_out_next = 1'b1;
+    description: Drive START bit high instead of low
+M8:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 5669
+    operator: expression_change
+    mutation_type: EXTEND_START_DURATION
+    original_code: if (clk_div_reg < clock_divide-1)
+    mutated_code: if (clk_div_reg < 2*(clock_divide-1))
+    description: Extend START duration to two bit periods
+M9:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 3047
+    operator: expression_change
+    mutation_type: REVERSE_DATA_INDEX_ORDER
+    original_code: index_bit_next = index_bit_reg + 1'b1;
+    mutated_code: index_bit_next = index_bit_reg - 1'b1;
+    description: Send only data bit 0, then STOP (index counts down from 0; frame too short)
+M10:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 1748
+    operator: expression_change
+    mutation_type: EXTEND_STOP_DURATION
+    original_code: if (clk_div_reg < clock_divide-1)
+    mutated_code: if (clk_div_reg < 3*(clock_divide-1))
+    description: Extend STOP duration to three bit periods
+M11:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 1077
+    operator: expression_change
+    mutation_type: SHORTEN_BIT_PERIOD
+    original_code: if (clk_div_reg < clock_divide-1)
+    mutated_code: 'if (clk_div_reg < (clock_divide > 1 ? clock_divide-2 : 0))'
+    description: Shorten each DATA bit period by one clock cycle
+M12:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 771
+    operator: constant_change
+    mutation_type: INVERT_STOP_POLARITY
+    original_code: tx_out_next = 1'b1;
+    mutated_code: tx_out_next = 1'b0;
+    description: Drive STOP low instead of UART idle-high level
+M13:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 562
+    operator: constant_change
+    mutation_type: ASSERT_DONE_EVERY_STATE
+    original_code: done_tx = 1'b0;
+    mutated_code: done_tx = 1'b1;
+    description: Keep done_tx asserted in every state
+M14:
+  mutation:
+    source_file: uart_tx.sv
+    module: uart_tx
+    line: 497
+    operator: assignment_change
+    mutation_type: ACCEPT_DATA_WHILE_BUSY
+    original_code: <none>
+    mutated_code: if (start) tx_data_next = tx_data_in;
+    description: Accept new data word while START/DATA in progress
+M15:
+  mutation:
+    source_file: uart_rx.sv
+    module: uart_rx
+    line: 193
+    operator: reset_change
+    mutation_type: ASYNC_ACTIVE_LOW_RESET
+    original_code: always_ff @(posedge clk)
+    mutated_code: always_ff @(posedge clk or negedge rst)
+    description: Asynchronous active-low reset
+M16:
+  mutation:
+    source_file: uart_rx.sv
+    module: uart_rx
+    line: 116
+    operator: statement_deletion
+    mutation_type: REMOVE_RESET_ASSIGNMENT
+    original_code: clk_div_reg <= 0;
+    mutated_code: <removed>
+    description: Do not reset clk_div_reg
+M17:
+  mutation:
+    source_file: uart_rx.sv
+    module: uart_rx
+    line: 77
+    operator: statement_deletion
+    mutation_type: REMOVE_RESET_ASSIGNMENT
+    original_code: rx_data_reg <= 0;
+    mutated_code: <removed>
+    description: Do not reset rx_data_reg
+M18:
+  mutation:
+    source_file: uart_rx.sv
+    module: uart_rx
+    line: 58
+    operator: statement_deletion
+    mutation_type: REMOVE_RESET_ASSIGNMENT
+    original_code: index_bit_reg <= 0;
+    mutated_code: <removed>
+    description: Do not reset index_bit_reg

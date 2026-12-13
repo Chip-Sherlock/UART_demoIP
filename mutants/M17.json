@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M17",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 77,
+    "operator": "statement_deletion",
+    "mutation_type": "REMOVE_RESET_ASSIGNMENT",
+    "original_code": "rx_data_reg <= 0;",
+    "mutated_code": "<removed>",
+    "description": "Do not reset rx_data_reg"
+  }
+}

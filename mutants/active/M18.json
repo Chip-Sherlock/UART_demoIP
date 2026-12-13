@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M18",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 58,
+    "operator": "statement_deletion",
+    "mutation_type": "REMOVE_RESET_ASSIGNMENT",
+    "original_code": "index_bit_reg <= 0;",
+    "mutated_code": "<removed>",
+    "description": "Do not reset index_bit_reg"
+  }
+}

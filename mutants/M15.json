@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M15",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 193,
+    "operator": "reset_change",
+    "mutation_type": "ASYNC_ACTIVE_LOW_RESET",
+    "original_code": "always_ff @(posedge clk)",
+    "mutated_code": "always_ff @(posedge clk or negedge rst)",
+    "description": "Asynchronous active-low reset"
+  }
+}

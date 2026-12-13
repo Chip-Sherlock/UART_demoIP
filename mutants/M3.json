@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M3",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 74,
+    "operator": "statement_deletion",
+    "mutation_type": "REMOVE_RESET_ASSIGNMENT",
+    "original_code": "index_bit_reg <= 0;",
+    "mutated_code": "<removed>",
+    "description": "Omit index_bit_reg reset"
+  }
+}

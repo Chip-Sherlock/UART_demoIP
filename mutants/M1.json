@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M1",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 131,
+    "operator": "statement_deletion",
+    "mutation_type": "REMOVE_RESET_ASSIGNMENT",
+    "original_code": "clk_div_reg <= 0;",
+    "mutated_code": "<removed>",
+    "description": "Omit clk_div_reg reset"
+  }
+}
