@@ -435,6 +435,42 @@ Once the initial installation and path configuration are complete, the normal us
 
 ---
 
+## 13. Adding a New Mutant
+
+The design has 19 mutants today, `m0` to `m18`: 15 in the transmitter (`uart_tx.sv`) and 4 in the receiver (`uart_rx.sv`). `m19` is reserved and free.
+
+### Where the mutants are
+
+Each group of mutants is one `generate case` block that selects the code at elaboration time:
+
+| Block | File | Switches | Branches |
+|---|---|---|---|
+| TX registers and reset | `uart_tx.sv` | `{m0, m1, m2, m3}` | 16 |
+| TX next-state logic | `uart_tx.sv` | `{m4, ..., m14}` | 2,048 |
+| RX registers and reset | `uart_rx.sv` | `{m15, m16, m17, m18}` | 16 |
+
+Every block has one branch for every combination of its switches, so the all-zero branch is the original design. Adding one switch to a block doubles its branches; for the TX next-state block that means 4,096. The campaign turns on only one switch at a time, so the combinations with two or more switches on are never simulated.
+
+### Steps
+
+1. **Name the switch** in `mutdef.txt`: replace the reserved line, or add the next number. Keep the exact form, because `run_all.do` reads it:
+   ```systemverilog
+   parameter bit m19=0; // RX: <what the mutant changes>
+   ```
+2. **Add the mutated code** in the block that holds the code you change: add the switch to the `case` concatenation, widen every branch pattern by one bit (the new bit is `0` in the existing branches), and add the branch with the new bit set to `1`. That branch is a copy of the original code with the one change. Keep one change per mutant.
+3. **Describe it** in `mutation_info_flow/mutation_catalog.yaml` (same fields as the existing entries: `source_file`, `module`, `line`, `operator`, `mutation_type`, `original_code`, `mutated_code`, `description`), then run `make check_catalog` and `make mutation_info` to write `mutants/M19.json`.
+4. **Run it**: in `run_all.do`, raise the last number of the loop (`$k <= 18`) to the new last switch, or run only the new one from the Questa prompt:
+   ```tcl
+   do run_all.do 19
+   ```
+5. **Check the result**: `python summarize_runs.py` writes `runs_all/summary.md`, with KILLED, SURVIVED or INCONCLUSIVE for each mutant and whether its outputs differ from the original design. A new mutant should change the design's behaviour in some test; if the original and the mutant can never behave differently, it is equivalent and gives no information.
+
+### Rules the current campaign follows
+
+- The original design must pass with the testbench (`run_all.do` runs it first, as `baseline`).
+- One mutant per run, same test (`uart_test`) and seed (1234) for every run.
+- A run that does not finish is ended by the 10 us watchdog in `UVM/tb_uart_top.sv` and reported as INCONCLUSIVE.
+
 ## References
 
 - [SVase – Official GitHub Repository](https://github.com/pulp-platform/svase)
