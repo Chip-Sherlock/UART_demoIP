@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M13",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 562,
+    "operator": "constant_change",
+    "mutation_type": "ASSERT_DONE_EVERY_STATE",
+    "original_code": "done_tx = 1'b0;",
+    "mutated_code": "done_tx = 1'b1;",
+    "description": "Keep done_tx asserted in every state"
+  }
+}

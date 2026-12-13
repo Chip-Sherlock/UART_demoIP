@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M20",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 542,
+    "operator": "statement_deletion",
+    "mutation_type": "REMOVE_START_GLITCH_CHECK",
+    "original_code": "if (rx == 0)",
+    "mutated_code": "<removed>",
+    "description": "Skip start-bit low verification at midpoint"
+  }
+}

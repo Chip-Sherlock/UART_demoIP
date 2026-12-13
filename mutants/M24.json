@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M24",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 868,
+    "operator": "constant_change",
+    "mutation_type": "TRUNCATE_RX_DATA_7BITS",
+    "original_code": "if (index_bit_reg < 7)",
+    "mutated_code": "if (index_bit_reg < 6)",
+    "description": "Stop receiving after 7 data bits instead of 8"
+  }
+}

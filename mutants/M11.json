@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M11",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 1077,
+    "operator": "expression_change",
+    "mutation_type": "SHORTEN_BIT_PERIOD",
+    "original_code": "if (clk_div_reg < clock_divide-1)",
+    "mutated_code": "if (clk_div_reg < (clock_divide > 1 ? clock_divide-2 : 0))",
+    "description": "Shorten each DATA bit period by one clock cycle"
+  }
+}

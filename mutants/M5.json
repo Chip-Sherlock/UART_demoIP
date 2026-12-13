@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M5",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 43159,
+    "operator": "constant_change",
+    "mutation_type": "DRIVE_TX_LOW_IN_IDLE",
+    "original_code": "tx_out_next = 1'b1;",
+    "mutated_code": "tx_out_next = 1'b0;",
+    "description": "Drive TX low in IDLE / double clock divide count"
+  }
+}

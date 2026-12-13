@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M7",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 10980,
+    "operator": "constant_change",
+    "mutation_type": "INVERT_START_POLARITY",
+    "original_code": "tx_out_next = 1'b0;",
+    "mutated_code": "tx_out_next = 1'b1;",
+    "description": "Drive START bit high instead of low"
+  }
+}

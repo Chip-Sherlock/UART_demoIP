@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M14",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 497,
+    "operator": "assignment_change",
+    "mutation_type": "ACCEPT_DATA_WHILE_BUSY",
+    "original_code": "<none>",
+    "mutated_code": "if (start) tx_data_next = tx_data_in;",
+    "description": "Accept new data word while START/DATA in progress"
+  }
+}

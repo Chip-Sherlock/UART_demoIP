@@ -52,6 +52,7 @@ module tb_uart_top;
     void'(uvm_config_db #(int)::set(null,"*","no_of_transactions",10));
     
     uvm_top.finish_on_completion = 1;
+    uvm_top.set_timeout(10us, 0);  // watchdog: a hung run ends in UVM_FATAL [PH_TIMEOUT]
     
     run_test("uart_test");
   end

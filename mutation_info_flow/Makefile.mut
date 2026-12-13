@@ -1,0 +1,31 @@
+# include from the main Makefile:   include mutation_info_flow/Makefile.mut
+MUT_DIR    := $(dir $(lastword $(MAKEFILE_LIST)))
+CFG        ?= Config.txt
+CATALOG    ?= $(MUT_DIR)mutation_catalog.yaml
+LOG        ?= sim.log
+UCDB       ?= cov.ucdb
+COV_REPORT ?= cov_report.txt
+RUNS_DIR   ?= runs
+RUN_ID     ?= RUN_$(shell date +%Y%m%d_%H%M%S)
+
+# 1) is the mutation catalog well-formed? (lists incomplete entries)
+check_catalog:
+	python3 $(MUT_DIR)scripts/mutation_info.py validate --catalog $(CATALOG)
+
+# 2) mutation-info JSON for the mutants enabled in Config.txt  -> mutants/<ID>.json
+mutation_info:
+	python3 $(MUT_DIR)scripts/mutation_info.py export --catalog $(CATALOG) --cfg $(CFG) --out mutants
+
+# 3) QuestaSim coverage report from the saved UCDB (not tested here - no Questa available)
+cov_report:
+	vcover report -details -code bcesft -output $(COV_REPORT) $(UCDB)
+
+# 4) gather this run's raw files + mutation info into runs/<RUN_ID>/  (no parsing)
+collect:
+	python3 $(MUT_DIR)scripts/collect_reports.py --catalog $(CATALOG) --cfg $(CFG) \
+	    --run-id $(RUN_ID) --outdir $(RUNS_DIR) --log $(LOG) --coverage $(COV_REPORT) --ucdb $(UCDB)
+
+test_info:
+	python3 -m unittest discover -s $(MUT_DIR)tests -v
+
+.PHONY: check_catalog mutation_info cov_report collect test_info

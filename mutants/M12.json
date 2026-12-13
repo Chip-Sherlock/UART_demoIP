@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M12",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 771,
+    "operator": "constant_change",
+    "mutation_type": "INVERT_STOP_POLARITY",
+    "original_code": "tx_out_next = 1'b1;",
+    "mutated_code": "tx_out_next = 1'b0;",
+    "description": "Drive STOP low instead of UART idle-high level"
+  }
+}

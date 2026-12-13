@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M10",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 1748,
+    "operator": "expression_change",
+    "mutation_type": "EXTEND_STOP_DURATION",
+    "original_code": "if (clk_div_reg < clock_divide-1)",
+    "mutated_code": "if (clk_div_reg < 3*(clock_divide-1))",
+    "description": "Extend STOP duration to three bit periods"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M21",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 614,
+    "operator": "timing_change",
+    "mutation_type": "DELAY_START_SAMPLE_FULL_BIT",
+    "original_code": "if (clk_div_reg == (clock_divide-1)/2)",
+    "mutated_code": "if (clk_div_reg == clock_divide-1)",
+    "description": "Sample start bit after full bit period instead of midpoint"
+  }
+}

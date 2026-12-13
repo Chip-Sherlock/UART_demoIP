@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M19",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 455,
+    "operator": "condition_change",
+    "mutation_type": "INVERT_START_DETECT",
+    "original_code": "if (rx == 0)",
+    "mutated_code": "if (rx == 1)",
+    "description": "Trigger start-bit detection on rx == 1 instead of rx == 0"
+  }
+}

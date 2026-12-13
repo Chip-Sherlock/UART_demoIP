@@ -32,10 +32,11 @@
       `uvm_info("","---------------------------------------------",UVM_MEDIUM) 
       `uvm_info("", $sformatf("\t Transaction No. = %0d",no_transactions),UVM_MEDIUM) 
       //Test tx
+      // the data word is driven together with start, so the DUT latches this transaction's byte
+      vif.tx_data_in <= req.tx_data_in;
       vif.start <= 1;
       vif.rx <= 1;
       @(posedge vif.clk);
-      vif.tx_data_in <= req.tx_data_in;
       @(posedge vif.clk);
       wait(vif.done_tx == 1);
       vif.start <= 0;

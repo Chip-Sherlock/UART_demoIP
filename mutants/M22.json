@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M22",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 713,
+    "operator": "statement_deletion",
+    "mutation_type": "OMIT_RX_DATA_CAPTURE",
+    "original_code": "rx_data_next[index_bit_reg] = rx;",
+    "mutated_code": "<removed>",
+    "description": "Omit capturing rx bit into rx_data_next"
+  }
+}

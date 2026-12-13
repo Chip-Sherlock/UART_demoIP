@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M23",
+  "mutation": {
+    "source_file": "uart_rx.sv",
+    "module": "uart_rx",
+    "line": 790,
+    "operator": "expression_change",
+    "mutation_type": "REVERSE_RX_BIT_ORDER",
+    "original_code": "rx_data_next[index_bit_reg] = rx;",
+    "mutated_code": "rx_data_next[3'd7 - index_bit_reg] = rx;",
+    "description": "Store received data bits in reversed (MSB-first) order"
+  }
+}

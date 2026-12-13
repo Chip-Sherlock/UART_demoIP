@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M9",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 3047,
+    "operator": "expression_change",
+    "mutation_type": "REVERSE_DATA_INDEX_ORDER",
+    "original_code": "index_bit_next = index_bit_reg + 1'b1;",
+    "mutated_code": "index_bit_next = index_bit_reg - 1'b1;",
+    "description": "Send only data bit 0, then STOP (index counts down from 0; frame too short)"
+  }
+}

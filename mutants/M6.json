@@ -1,0 +1,13 @@
+{
+  "mutant_id": "M6",
+  "mutation": {
+    "source_file": "uart_tx.sv",
+    "module": "uart_tx",
+    "line": 21659,
+    "operator": "expression_change",
+    "mutation_type": "TRUNCATE_DATA_BITS",
+    "original_code": "tx_data_next = tx_data_in;",
+    "mutated_code": "tx_data_next = tx_data_in[7:1];",
+    "description": "Drop bit 0 during data capture (tx_data_in[7:1])"
+  }
+}
